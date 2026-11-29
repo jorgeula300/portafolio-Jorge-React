@@ -14,7 +14,7 @@ export const profile = {
 const projectLinks = {
   potenciafro: { img: '/PotenciAfro.png', demo: 'https://potenciafroconectatech.com/', repo: '' },
   finco: { img: '/FinCo.png', demo: 'https://bank-landing-kappa.vercel.app/', repo: 'https://github.com/jorgeula300/bank-landing' },
-  virtualpet: { img: '/VirtualPet.png', demo: 'https://front-virtual-pet.vercel.app/index.html', repo: 'https://github.com/jorgeula300/front-virtual-pet' },
+  virtualpet: { img: '/VirtualPet.png', demo: 'https://front-virtual-pet.vercel.app/', repo: 'https://github.com/jorgeula300/front-virtual-pet' },
   hotels: { img: '/hotels-app.png', demo: 'https://hotels-jorge.vercel.app/', repo: 'https://github.com/jorgeula300/hoteles-Jorge' },
   sinecio: { img: '/sinecioM.png', demo: 'https://movimientosineciomina.org/', repo: '' },
   wordwise: { img: '/Wordwise.png', demo: 'https://wordwise-ruby.vercel.app/', repo: 'https://github.com/jorgeula300/prueba-tecnica-jorge' },
