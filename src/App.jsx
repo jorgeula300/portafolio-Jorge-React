@@ -1,47 +1,33 @@
-import { Route } from 'react-router-dom'
-import { Routes } from "react-router-dom"
-import Home from './pages/Home'
-import NavBar from './components/shared/NavBar'
-import { useSelector } from 'react-redux'
+import Navbar from './sections/Navbar'
+import Hero from './sections/Hero'
+import Facts from './sections/Facts'
+import About from './sections/About'
+import Experience from './sections/Experience'
+import Projects from './sections/Projects'
+import Skills from './sections/Skills'
+import Education from './sections/Education'
+import { Contact, Footer } from './sections/Contact'
+import { usePrefs } from './context/usePrefs'
 
-import HomeEn from './pagesEN/pages/HomeEn'
-import NavBarEn from './components/shared/NavBarEn'
-import ContactoModal from './components/contact/ContactoModal'
-import ContactoModalEn from './components/contact/ContactoModalEn'
-
-
-
-
-function App() {
-  const headerColor = useSelector(state => state.headerColorSlice)
-  const contacto = useSelector(state => state.contactoSlice)
-
-
-
+export default function App() {
+  const { t } = usePrefs()
   return (
-    <div className={` w-full min-h-[100vh] ${headerColor} `}>
-
-      <Routes>
-
-        <Route element={<NavBar />}>
-          <Route path="/" element={<Home />} />
-        </Route>
-
-        <Route element={<NavBarEn />}>
-
-          <Route path="/homeEN" element={<HomeEn />} />
-        </Route>
-        <Route path="*" element={<h1>404</h1>} />
-      </Routes>
-      {
-        contacto.idioma === "es" ? <ContactoModal /> : null
-      }
-      {
-        contacto.idioma === "en" ? <ContactoModalEn /> : null
-      }
-    </div>
-
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">
+        {t.nav.skip}
+      </a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <Facts />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
-
-export default App
