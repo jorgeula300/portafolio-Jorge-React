@@ -2,12 +2,31 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/JS.png" />
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jorge Developer</title>
+    <title>Jorge Luis Sánchez Mendoza · Desarrollador Full Stack</title>
+    <meta name="description" content="Portafolio de Jorge Luis Sánchez Mendoza, Ingeniero de Sistemas y Desarrollador Full Stack (React, Next.js, Node.js) en Colombia." />
+    <meta property="og:title" content="Jorge Luis Sánchez Mendoza · Desarrollador Full Stack" />
+    <meta property="og:description" content="Ingeniero de Sistemas y Desarrollador Full Stack. React, Next.js, Node.js, PostgreSQL." />
+    <meta property="og:image" content="/jorge.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Aplica tema e idioma antes de pintar para evitar el destello del tema equivocado.
+      (function () {
+        var t = null, l = null
+        try {
+          t = localStorage.getItem('theme')
+          l = localStorage.getItem('lang')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        if (t === 'dark') document.documentElement.classList.add('dark')
+        if (l !== 'es' && l !== 'en') l = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'
+        document.documentElement.lang = l
+      })()
+    </script>
   </head>
-  <body >
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
