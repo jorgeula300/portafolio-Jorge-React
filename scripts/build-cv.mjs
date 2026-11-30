@@ -14,6 +14,7 @@ mkdirSync(outDir, { recursive: true })
 // Datos que solo van en el CV (no en la web).
 const cvOnly = {
   phone: '+57 312 234 4119',
+  site: 'https://portafolio-jorge-react.vercel.app/',
   city: { es: 'Quibdó, Chocó, Colombia', en: 'Quibdó, Chocó, Colombia' },
   labels: {
     es: { profile: 'Perfil', experience: 'Experiencia', other: 'Otra experiencia', projects: 'Proyectos destacados', skills: 'Habilidades', education: 'Educación', certs: 'Certificaciones', languages: 'Idiomas', soft: 'Competencias' },
@@ -56,22 +57,25 @@ main{padding:0 .42in 0 .38in}
 .blk{break-inside:avoid}
 .blk.p2 h2{margin-top:0}
 .photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 8%;border-radius:10px;display:block;margin-bottom:14px}
-h1{font-family:'Display';font-weight:800;text-transform:uppercase;line-height:.88;font-size:30pt;letter-spacing:-.01em}
-h1 .last{color:#a9c29a;display:block}
+h1{font-family:'Display';font-weight:800;text-transform:uppercase;line-height:1.15;font-size:29pt}
+h1 span{display:block}
+h1 .last{color:#a9c29a}
 .role{font-family:'Display';font-weight:700;text-transform:uppercase;font-size:12.5pt;margin-top:8px;line-height:1.1}
 .role span{display:block;color:#a6aa9e}
 aside h2{font-family:'Display';font-weight:800;text-transform:uppercase;font-size:11.5pt;color:#a9c29a;margin:16px 0 6px;letter-spacing:.02em}
 aside p,aside li{color:#d6d7cf}
 aside ul{list-style:none}
 aside li{margin-bottom:3px}
-.contact li{word-break:break-word}
-.contact a{color:#eeeee7;text-decoration:none}
+.contact{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:8.4pt;color:var(--muted);padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.contact span{white-space:nowrap}
+.contact a{color:var(--ink);text-decoration:none}
+.contact b{color:var(--accent);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:3px 4px}
 .chips span{border:1px solid rgba(238,238,231,.28);border-radius:99px;padding:1px 7px;font-size:7.6pt;color:#e6e6df}
 .sk-group{margin-bottom:7px}
 .sk-group b{display:block;font-weight:600;font-size:7.8pt;color:#a6aa9e;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
 main h2{font-family:'Display';font-weight:800;text-transform:uppercase;font-size:15pt;line-height:1;margin:15px 0 7px;padding-bottom:4px;border-bottom:1.5px solid var(--ink)}
-main h2:first-child{margin-top:0}
+main h2:first-child,.contact+h2{margin-top:0}
 .summary{color:var(--ink)}
 .summary p+p{margin-top:5px}
 .job{padding:6px 0;border-bottom:1px solid var(--line)}
@@ -98,17 +102,8 @@ h3{font-family:'Display';font-weight:700;text-transform:uppercase;font-size:11.5
 </style></head><body><div class="page">
 <aside>
   <img class="photo" src="${pathToFileURL(path.join(root, 'public', 'jorge.webp')).href}" alt="">
-  <h1>Jorge Luis <span class="last">Sánchez Mendoza</span></h1>
+  <h1><span>Jorge Luis</span> <span class="last">Sánchez Mendoza</span></h1>
   <p class="role">${esc(t.hero.role)}<span>${esc(t.hero.title)}</span></p>
-
-  <h2>${lang === 'es' ? 'Contacto' : 'Contact'}</h2>
-  <ul class="contact">
-    <li><a href="mailto:${profile.email}">${esc(profile.email)}</a></li>
-    <li>${esc(cvOnly.phone)}</li>
-    <li>${esc(cvOnly.city[lang])}</li>
-    <li><a href="${profile.linkedin}">${esc(host(profile.linkedin))}</a></li>
-    <li><a href="${profile.github}">${esc(host(profile.github))}</a></li>
-  </ul>
 
   <h2>${L.skills}</h2>
   ${Object.entries(skillGroups)
@@ -123,6 +118,14 @@ h3{font-family:'Display';font-weight:700;text-transform:uppercase;font-size:11.5
 </aside>
 
 <main>
+  <p class="contact">
+    <span><a href="mailto:${profile.email}">${esc(profile.email)}</a></span>
+    <span>${esc(cvOnly.phone)}</span>
+    <span>${esc(cvOnly.city[lang])}</span>
+    <span><b>${lang === 'es' ? 'Portafolio' : 'Portfolio'}:</b> <a href="${cvOnly.site}">${esc(host(cvOnly.site))}</a></span>
+    <span><b>LinkedIn:</b> <a href="${profile.linkedin}">${esc(host(profile.linkedin))}</a></span>
+    <span><b>GitHub:</b> <a href="${profile.github}">${esc(host(profile.github))}</a></span>
+  </p>
   <h2>${L.profile}</h2>
   <div class="summary"><p>${esc(t.hero.pitch)}</p><p>${esc(t.about.paragraphs[2])}</p></div>
 
@@ -169,5 +172,24 @@ for (const lang of ['es', 'en']) {
     `--print-to-pdf=${pdf}`,
     pathToFileURL(html).href,
   ])
+  checkReadable(pdf, lang)
   console.log('✓', path.relative(root, pdf))
+}
+
+// Comprueba que un lector automático (ATS) pueda leer el nombre y los enlaces.
+// Usa pdftotext (poppler); si no está instalado, solo avisa.
+function checkReadable(pdf, lang) {
+  let text
+  try {
+    text = execFileSync('pdftotext', ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' })
+  } catch {
+    console.warn(`  (sin pdftotext: no se verificó la lectura de ${path.basename(pdf)})`)
+    return
+  }
+  const flat = text.replace(/\s+/g, ' ')
+  const must = ['JORGE LUIS', 'SÁNCHEZ MENDOZA', profile.email, host(cvOnly.site), host(profile.linkedin), host(profile.github)]
+  const missing = must.filter((m) => !flat.toUpperCase().includes(m.toUpperCase()))
+  if (missing.length) {
+    throw new Error(`CV ${lang}: un ATS no leería correctamente: ${missing.join(' | ')}`)
+  }
 }
