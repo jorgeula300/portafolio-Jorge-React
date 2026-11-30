@@ -28,7 +28,7 @@ export const projectMeta = projectLinks
 const stacks = {
   potenciafro: ['WordPress', 'WooCommerce', 'TutorLMS', 'Elementor', 'Ultimate Member'],
   finco: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit'],
-  virtualpet: ['JavaScript', 'Tailwind CSS', 'Express', 'PostgreSQL'],
+  virtualpet: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'React Hook Form'],
   hotels: ['React', 'Redux Toolkit', 'Express', 'PostgreSQL'],
   sinecio: ['WordPress', 'Elementor'],
   wordwise: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -149,7 +149,7 @@ const es = {
     featured: [
       { id: 'potenciafro', name: 'PotenciAfro Marketplace', tag: 'Proyecto profesional', desc: 'Marketplace con tienda en línea, cursos y una bolsa de talento para conectar a profesionales afrodescendientes con oportunidades. Construido en equipo.', stack: stacks.potenciafro },
       { id: 'finco', name: 'FinCo', tag: 'Next.js · TypeScript', desc: 'Landing de un banco ficticio que presenta sus productos financieros de forma clara y amigable, con estado global en Redux Toolkit.', stack: stacks.finco },
-      { id: 'virtualpet', name: 'Virtual Pet', tag: 'Full Stack', desc: 'Agenda de citas veterinarias: los usuarios consultan servicios y reservan. Frontend propio y API con Express y PostgreSQL.', stack: stacks.virtualpet },
+      { id: 'virtualpet', name: 'Virtual Pet', tag: 'Next.js · TypeScript', desc: 'Veterinaria en línea: horarios libres a la vista, portal de clientes con citas, historial de mascotas y mensajes con el veterinario, y modo demo para probarla sin registrarse. El backend (Express y PostgreSQL) está listo para conectarse.', stack: stacks.virtualpet },
       { id: 'hotels', name: 'Hotels App', tag: 'React · Full Stack', desc: 'Explorador de hoteles en varios países con estado global en Redux, conectado a una API propia con Express y PostgreSQL.', stack: stacks.hotels },
       { id: 'sinecio', name: 'Movimiento Sinecio Mina', tag: 'Proyecto profesional', desc: 'Sitio web de una organización que defiende los derechos humanos de niños, familias y comunidades negras del Chocó.', stack: stacks.sinecio },
     ],
@@ -302,7 +302,7 @@ const en = {
     featured: [
       { id: 'potenciafro', name: 'PotenciAfro Marketplace', tag: 'Client project', desc: 'Marketplace with an online store, courses and a talent board connecting Afro-Colombian professionals with opportunities. Built as a team.', stack: stacks.potenciafro },
       { id: 'finco', name: 'FinCo', tag: 'Next.js · TypeScript', desc: "A fictional bank's landing page that presents its financial products clearly, with global state in Redux Toolkit.", stack: stacks.finco },
-      { id: 'virtualpet', name: 'Virtual Pet', tag: 'Full Stack', desc: 'Vet appointment booking: users browse services and book visits. Custom frontend plus an Express and PostgreSQL API.', stack: stacks.virtualpet },
+      { id: 'virtualpet', name: 'Virtual Pet', tag: 'Next.js · TypeScript', desc: 'Online vet clinic: open slots up front, a client portal with appointments, pet records and vet messaging, and a demo mode to try it without signing up. The backend (Express and PostgreSQL) is ready to plug in.', stack: stacks.virtualpet },
       { id: 'hotels', name: 'Hotels App', tag: 'React · Full Stack', desc: 'Hotel explorer across several countries with global state in Redux, backed by my own Express and PostgreSQL API.', stack: stacks.hotels },
       { id: 'sinecio', name: 'Sinecio Mina Movement', tag: 'Client project', desc: 'Website for an organization defending the human rights of children, families and Black communities in Chocó.', stack: stacks.sinecio },
     ],
