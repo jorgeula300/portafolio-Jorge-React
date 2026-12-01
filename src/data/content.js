@@ -92,6 +92,17 @@ const es = {
     heading: 'Dónde he trabajado',
     items: [
       {
+        role: 'Desarrollador Full Stack · Prestación de servicios',
+        company: 'Revocatómetro Latinoamericano',
+        period: '30 oct. 2026 – actualidad',
+        place: 'Remoto',
+        points: [
+          'Plataforma web con React, Tailwind CSS y PostgreSQL, integrada con Google Drive.',
+          'Panel administrador con carga masiva desde Excel (5 países) y CRUD de contenidos.',
+          'Vistas públicas responsivas, biblioteca de PDF, pruebas QA, despliegue y capacitación.',
+        ],
+      },
+      {
         role: 'Desarrollador Front End · Profesional líder',
         company: 'PotenciAfro',
         period: 'oct. 2024 – dic. 2024',
@@ -244,6 +255,17 @@ const en = {
   experience: {
     heading: "Where I've worked",
     items: [
+      {
+        role: 'Full Stack Developer · Contract',
+        company: 'Revocatómetro Latinoamericano',
+        period: 'Oct 30, 2026 – present',
+        place: 'Remote',
+        points: [
+          'Web platform built with React, Tailwind CSS and PostgreSQL, integrated with Google Drive.',
+          'Admin panel with bulk Excel uploads (5 countries) and content CRUD.',
+          'Responsive public views, PDF library, QA testing, deployment and client training.',
+        ],
+      },
       {
         role: 'Front End Developer · Lead',
         company: 'PotenciAfro',
