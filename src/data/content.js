@@ -12,6 +12,7 @@ export const profile = {
 }
 
 const projectLinks = {
+  revocatometro: { img: '/revocatometro.png', demo: 'https://revocatometro-latinoamericano.network/', repo: '' },
   potenciafro: { img: '/PotenciAfro.png', demo: 'https://potenciafroconectatech.com/', repo: '' },
   finco: { img: '/FinCo.png', demo: 'https://bank-landing-kappa.vercel.app/', repo: 'https://github.com/jorgeula300/bank-landing' },
   virtualpet: { img: '/VirtualPet.png', demo: 'https://front-virtual-pet.vercel.app/', repo: 'https://github.com/jorgeula300/front-virtual-pet' },
@@ -26,6 +27,7 @@ const projectLinks = {
 export const projectMeta = projectLinks
 
 const stacks = {
+  revocatometro: ['Next.js 15', 'React 19', 'Tailwind CSS', 'PostgreSQL', 'Docker'],
   potenciafro: ['WordPress', 'WooCommerce', 'TutorLMS', 'Elementor', 'Ultimate Member'],
   finco: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit'],
   virtualpet: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'React Hook Form'],
@@ -41,7 +43,7 @@ export const skillGroups = {
   frontend: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Redux Toolkit', 'Bootstrap'],
   backend: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Sequelize', 'Prisma', 'REST APIs', 'GraphQL'],
   cms: ['WordPress', 'WooCommerce', 'Elementor', 'TutorLMS', 'Ultimate Member'],
-  tools: ['Git', 'GitHub', 'Vercel', 'Jira', 'Scrum'],
+  tools: ['Git', 'GitHub', 'Docker', 'Vercel', 'Jira', 'Scrum'],
 }
 
 const es = {
@@ -97,9 +99,9 @@ const es = {
         period: '30 oct. 2026 – actualidad',
         place: 'Remoto',
         points: [
-          'Plataforma web con React, Tailwind CSS y PostgreSQL, integrada con Google Drive.',
-          'Panel administrador con carga masiva desde Excel (5 países) y CRUD de contenidos.',
-          'Vistas públicas responsivas, biblioteca de PDF, pruebas QA, despliegue y capacitación.',
+          'Observatorio en producción: Next.js 15, React 19, PostgreSQL 16, SSR y 19 APIs REST.',
+          'Carga masiva de Excel por streaming (1.279 procesos, 8 países); panel admin con 2FA.',
+          'Despliegue en VPS con Docker, Traefik y SSL; SEO técnico y mapa interactivo.',
         ],
       },
       {
@@ -158,6 +160,7 @@ const es = {
     repo: 'Código',
     moreHeading: 'Más proyectos',
     featured: [
+      { id: 'revocatometro', name: 'Revocatómetro Latinoamericano', tag: 'Proyecto profesional', desc: 'Observatorio académico de la revocatoria del mandato en 8 países: 1.279 procesos con buscador, filtros, gráficos, mapa interactivo y biblioteca de PDF. Panel de administración con verificación en 2 pasos y carga masiva de Excel en tiempo real.', stack: stacks.revocatometro },
       { id: 'potenciafro', name: 'PotenciAfro Marketplace', tag: 'Proyecto profesional', desc: 'Marketplace con tienda en línea, cursos y una bolsa de talento para conectar a profesionales afrodescendientes con oportunidades. Construido en equipo.', stack: stacks.potenciafro },
       { id: 'finco', name: 'FinCo', tag: 'Next.js · TypeScript', desc: 'Landing de un banco ficticio que presenta sus productos financieros de forma clara y amigable, con estado global en Redux Toolkit.', stack: stacks.finco },
       { id: 'virtualpet', name: 'Virtual Pet', tag: 'Next.js · TypeScript', desc: 'Veterinaria en línea: horarios libres a la vista, portal de clientes con citas, historial de mascotas y mensajes con el veterinario, y modo demo para probarla sin registrarse. El backend (Express y PostgreSQL) está listo para conectarse.', stack: stacks.virtualpet },
@@ -261,9 +264,9 @@ const en = {
         period: 'Oct 30, 2026 – present',
         place: 'Remote',
         points: [
-          'Web platform built with React, Tailwind CSS and PostgreSQL, integrated with Google Drive.',
-          'Admin panel with bulk Excel uploads (5 countries) and content CRUD.',
-          'Responsive public views, PDF library, QA testing, deployment and client training.',
+          'Production observatory: Next.js 15, React 19, PostgreSQL 16, SSR and 19 REST APIs.',
+          'Streaming Excel bulk import (1,279 records, 8 countries); admin panel with 2FA.',
+          'Deployed on a VPS with Docker, Traefik and SSL; technical SEO and interactive map.',
         ],
       },
       {
@@ -322,6 +325,7 @@ const en = {
     repo: 'Code',
     moreHeading: 'More projects',
     featured: [
+      { id: 'revocatometro', name: 'Revocatómetro Latinoamericano', tag: 'Client project', desc: 'Academic observatory on recall elections across 8 countries: 1,279 records with search, filters, charts, an interactive map and a PDF library. Admin panel with two-factor authentication and real-time Excel bulk import.', stack: stacks.revocatometro },
       { id: 'potenciafro', name: 'PotenciAfro Marketplace', tag: 'Client project', desc: 'Marketplace with an online store, courses and a talent board connecting Afro-Colombian professionals with opportunities. Built as a team.', stack: stacks.potenciafro },
       { id: 'finco', name: 'FinCo', tag: 'Next.js · TypeScript', desc: "A fictional bank's landing page that presents its financial products clearly, with global state in Redux Toolkit.", stack: stacks.finco },
       { id: 'virtualpet', name: 'Virtual Pet', tag: 'Next.js · TypeScript', desc: 'Online vet clinic: open slots up front, a client portal with appointments, pet records and vet messaging, and a demo mode to try it without signing up. The backend (Express and PostgreSQL) is ready to plug in.', stack: stacks.virtualpet },
